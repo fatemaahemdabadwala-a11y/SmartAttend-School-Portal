@@ -1,0 +1,21 @@
+services:
+  - type: web
+    name: smartattend-school-portal
+    runtime: python
+    plan: starter
+    region: singapore
+    buildCommand: echo "SmartAttend uses only Python standard-library modules"
+    startCommand: python app.py
+    envVars:
+      - key: PYTHON_VERSION
+        value: 3.11.11
+      - key: SMARTATTEND_DB
+        value: /var/data/smartattend.db
+      - key: SMARTATTEND_ADMIN_PASSWORD
+        sync: false
+      - key: SMARTATTEND_TEACHER_PASSWORD
+        sync: false
+    disk:
+      name: smartattend-data
+      mountPath: /var/data
+      sizeGB: 1
